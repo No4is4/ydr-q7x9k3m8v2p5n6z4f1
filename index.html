@@ -4004,7 +4004,7 @@ function render() {
   const tag = $('zoneTag'); if(tag){ const _bn=['0 静寂','1 蛍光灯','2 水音','3 迷路','4 死角','5 自販機','6 危険','7 幸運','8 鏡像','9 深淵'][state.depth%10]; tag.textContent = state.depth>=(typeof goalDepth==='function'?goalDepth():500) ? '最下層' : _bn; /* v274 */ /* v126: zone kind lives in left LEVEL panel */ tag.style.color = zone[1]; tag.style.borderColor = zone[2]; } /* v128 zoneTag removed */
   $('levelNum').textContent = Math.floor(_pd / 100); /* v274 */
   const _lv = Math.min(5, Math.floor(_pd / 100));
-  if (render._lv !== _lv) { render._lv = _lv; const _su = ASSET_URIS['stage' + _lv]; if (_su) $('stageBg').style.backgroundImage = 'url(' + _su + ')'; }
+  if (render._lv !== _lv && !(typeof run !== 'undefined' && run && run.midboss)) { render._lv = _lv; const _su = ASSET_URIS['stage' + _lv]; if (_su) $('stageBg').style.backgroundImage = 'url(' + _su + ')'; } /* v291: keep mid-boss stage */
   const z = zoneOf(state.depth);
   zoneBar.textContent = state.depth >= (typeof goalDepth==='function'?goalDepth():500) ? '最下層' : z.short; /* v274 */ zoneBar.className = z.cls;
   /* v212: extinguisher slow made visible */
@@ -7194,7 +7194,7 @@ c3M9InYxNDItZGFuZ2VyVGl0bGUiPuKWsiDjgrvjg7zjg5bjg4fjg7zjgr/liYrpmaQ8c21hbGw+REVM
 c21hbGw+PC9kaXY+JysKICc8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InYxNDItZGFuZ2VyQnRuIiBkYXRhLWFjdD0icmVz
 ZXREYXRhIj7jg4fjg7zjgr/jgpLliYrpmaTjgZnjgos8L2J1dHRvbj4nKwogJzxwIGNsYXNzPSJ2MTQyLW5vdGUiPuKAuyDjgZPj
 ga7mk43kvZzjga/lj5bjgormtojjgZvjgb7jgZvjgpM8L3A+PC9kaXY+JysKICc8cCBjbGFzcz0idjE0Mi1ub3RlIj5ZRUxMT1cg
-REVQVEggUkVFTCB2MjkwPC9wPicrIC8qIHYyNjcgKi8KIHYxNDJUYWJzKCdzZXR0aW5ncycpKyc8L2Rpdj4nKTsKIHZhciBiPV8k
+REVQVEggUkVFTCB2MjkxPC9wPicrIC8qIHYyNjcgKi8KIHYxNDJUYWJzKCdzZXR0aW5ncycpKyc8L2Rpdj4nKTsKIHZhciBiPV8k
 KCdzZXRCZ20nKSxzZT1fJCgnc2V0U2UnKTsKIHZhciBfb25CPWZ1bmN0aW9uKCl7bWV0YS5iZ209TnVtYmVyKGIudmFsdWUpO3Nh
 dmUoKTtzZXR0aW5nc1NjcmVlblNvZnQoKTthcHBseVZvbHVtZXMoKTtyZWZyZXNoQkdNKCk7fTsKIHZhciBfb25TZT1mdW5jdGlv
 bigpe21ldGEuc2U9TnVtYmVyKHNlLnZhbHVlKTtzYXZlKCk7YXBwbHlWb2x1bWVzKCk7YmVlcCg5OTApO3NldHRpbmdzU2NyZWVu
@@ -7261,7 +7261,7 @@ NyUnXVtmb3JtXTsKIHJldHVybiAnPHNwYW4gY2xhc3M9ImVuY0Jvc3NTcHInKyh1bmxvY2tlZD8nJzon
 MyYmdW5sb2NrZWQ/JyBkZWZlYXRlZCc6JycpKyhjbHM/JyAnK2NsczonJykrJyIgc3R5bGU9ImJhY2tncm91bmQtaW1hZ2U6dXJs
 KCcrKEFTU0VUX1VSSVMuYm9zc3x8JycpKycpO2JhY2tncm91bmQtcG9zaXRpb246Jytwb3MrJyA2MCUiPjwvc3Bhbj4nO30K
 </script>
-<script>window.__ydrStage='module3';try{var _b=document.getElementById('ydrMod3').textContent.replace(/\s/g,'');var _s=decodeURIComponent(escape(atob(_b)));var _h=0;for(var _i=0;_i<_s.length;_i++)_h=((_h*31)+_s.charCodeAt(_i))>>>0;if(_s.length!==61756||_h!==3210771216){if(window.__errBox)window.__errBox('module3: payload mismatch len='+_s.length+'/61756 hash='+_h+'/3210771216');}else{(0,eval)(_s);window.__ydrStage='module3-ok';}}catch(e){if(window.__errBox)window.__errBox('module3: '+(e&&e.name)+': '+(e&&e.message));}</script>
+<script>window.__ydrStage='module3';try{var _b=document.getElementById('ydrMod3').textContent.replace(/\s/g,'');var _s=decodeURIComponent(escape(atob(_b)));var _h=0;for(var _i=0;_i<_s.length;_i++)_h=((_h*31)+_s.charCodeAt(_i))>>>0;if(_s.length!==61756||_h!==1517390289){if(window.__errBox)window.__errBox('module3: payload mismatch len='+_s.length+'/61756 hash='+_h+'/1517390289');}else{(0,eval)(_s);window.__ydrStage='module3-ok';}}catch(e){if(window.__errBox)window.__errBox('module3: '+(e&&e.name)+': '+(e&&e.message));}</script>
 <script type="text/plain" id="ydrMod4">
 LyogdjE2MSBtb2R1bGUgY2h1bmsgNC80IChzcGxpdCBmcm9tIHNpbmdsZSBJSUZFKSAqLwpmdW5jdGlvbiBlbmNSZWxpY0ljbyhp
 ZHgsY2xzKXtlbnN1cmVNZXRhKCk7dmFyIGljPVJFTElDX0lDT05TW2lkeF07CiB2YXIgb3duZWQ9bWV0YS5vd25lZFJlbGljSWNv
