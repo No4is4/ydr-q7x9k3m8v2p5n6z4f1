@@ -3926,7 +3926,9 @@ function makeReelSym(symIdx, cellH, marginBottom) {
   wrap.style.marginBottom = marginBottom ? marginBottom + 'px' : '';
   const sym = wrap.firstChild;
   sprite(sym, ASSET_URIS.symbols, 5, 1, symIdx, 0, s.kanji, s.color);
-  sym.style.background = ASSET_URIS.symbols ? '' : 'rgba(255,170,0,.10)';
+  /* v306: background='' shorthand wipe erased the sprite set above;
+     tint only via backgroundColor (pool reuse keeps no stale tint) */
+  sym.style.backgroundColor = ASSET_URIS.symbols ? 'transparent' : 'rgba(255,170,0,.10)';
   return wrap;
 }
 function setReelStatic(col, syms) {
@@ -7594,7 +7596,7 @@ IHR1dFNldHRpbmdzUGFuZWwoKSsnPGRpdiBjbGFzcz0idjE0Mi1kYW5nZXIiPjxkaXYgY2xhc3M9InYx
 PuKWsiDjgrvjg7zjg5bjg4fjg7zjgr/liYrpmaQ8c21hbGw+REVMRVRFIFNBVkUgREFUQTwvc21hbGw+PC9kaXY+JysKICc8YnV0
 dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3M9InYxNDItZGFuZ2VyQnRuIiBkYXRhLWFjdD0icmVzZXREYXRhIj7jg4fjg7zjgr/jgpLl
 iYrpmaTjgZnjgos8L2J1dHRvbj4nKwogJzxwIGNsYXNzPSJ2MTQyLW5vdGUiPuKAuyDjgZPjga7mk43kvZzjga/lj5bjgormtojj
-gZvjgb7jgZvjgpM8L3A+PC9kaXY+JysKICc8cCBjbGFzcz0idjE0Mi1ub3RlIj5ZRUxMT1cgREVQVEggUkVFTCB2MzA1PC9wPicr
+gZvjgb7jgZvjgpM8L3A+PC9kaXY+JysKICc8cCBjbGFzcz0idjE0Mi1ub3RlIj5ZRUxMT1cgREVQVEggUkVFTCB2MzA2PC9wPicr
 IC8qIHYyNjcgKi8KIHYxNDJUYWJzKCdzZXR0aW5ncycpKyc8L2Rpdj4nKTsKIHZhciBiPV8kKCdzZXRCZ20nKSxzZT1fJCgnc2V0
 U2UnKTsKIHZhciBfdm9sU2F2ZT1mdW5jdGlvbigpe3RyeXtfX3lkckxTLnNldEl0ZW0oJ3lkcl92b2wnLEpTT04uc3RyaW5naWZ5
 KHtiZ206bWV0YS5iZ20sc2U6bWV0YS5zZX0pKTt9Y2F0Y2goZSl7fX07IC8qIHYzMDIgKi8KIHZhciBfc2VUZXN0QXQ9MDsKIHZh
@@ -7671,7 +7673,7 @@ dHVybiAnPHNwYW4gY2xhc3M9ImVuY0Jvc3NTcHInKyh1bmxvY2tlZD8nJzonIHNpbCcpKyhmb3JtPT09
 ZWZlYXRlZCc6JycpKyhjbHM/JyAnK2NsczonJykrJyIgc3R5bGU9ImJhY2tncm91bmQtaW1hZ2U6dXJsKCcrKEFTU0VUX1VSSVMu
 Ym9zc3x8JycpKycpO2JhY2tncm91bmQtcG9zaXRpb246Jytwb3MrJyA2MCUiPjwvc3Bhbj4nO30K
 </script>
-<script>window.__ydrStage='module3';try{var _b=document.getElementById('ydrMod3').textContent.replace(/\s/g,'');var _s=decodeURIComponent(escape(atob(_b)));var _h=0;for(var _i=0;_i<_s.length;_i++)_h=((_h*31)+_s.charCodeAt(_i))>>>0;if(_s.length!==69838||_h!==2979632066){if(window.__errBox)window.__errBox('module3: payload mismatch len='+_s.length+'/69838 hash='+_h+'/2979632066');}else{(0,eval)(_s);window.__ydrStage='module3-ok';}}catch(e){if(window.__errBox)window.__errBox('module3: '+(e&&e.name)+': '+(e&&e.message));}</script>
+<script>window.__ydrStage='module3';try{var _b=document.getElementById('ydrMod3').textContent.replace(/\s/g,'');var _s=decodeURIComponent(escape(atob(_b)));var _h=0;for(var _i=0;_i<_s.length;_i++)_h=((_h*31)+_s.charCodeAt(_i))>>>0;if(_s.length!==69838||_h!==3281207329){if(window.__errBox)window.__errBox('module3: payload mismatch len='+_s.length+'/69838 hash='+_h+'/3281207329');}else{(0,eval)(_s);window.__ydrStage='module3-ok';}}catch(e){if(window.__errBox)window.__errBox('module3: '+(e&&e.name)+': '+(e&&e.message));}</script>
 <script type="text/plain" id="ydrMod4">
 LyogdjE2MSBtb2R1bGUgY2h1bmsgNC80IChzcGxpdCBmcm9tIHNpbmdsZSBJSUZFKSAqLwpmdW5jdGlvbiBlbmNSZWxpY0ljbyhp
 ZHgsY2xzKXtlbnN1cmVNZXRhKCk7dmFyIGljPVJFTElDX0lDT05TW2lkeF07CiB2YXIgb3duZWQ9bWV0YS5vd25lZFJlbGljSWNv
